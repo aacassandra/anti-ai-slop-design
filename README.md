@@ -23,9 +23,13 @@ npx skills add --global https://github.com/cevatkerim/skills --skill unsplash
 
 ### Install anti-ai-slop-design
 
-This skill can be installed **per-project** or **globally**.
+```bash
+npx skills add https://github.com/aacassandra/anti-ai-slop-design --skill anti-ai-slop-design
+```
 
-### Per-project
+You can also install manually by copying the files to your agent's skill folder:
+
+#### Per-project
 
 ```
 project/
