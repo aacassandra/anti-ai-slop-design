@@ -14,23 +14,29 @@ Uses a two-source workflow:
 This skill can be installed **per-project** or **globally**.
 
 ### Per-project
+
+```
 project/
 ├── .env # your API keys
 └── .claude/
-└── skills/
-└── anti-ai-slop-design/
-├── SKILL.md
-└── scripts/
-└── generate.sh
+    └── skills/
+        └── anti-ai-slop-design/
+            ├── SKILL.md
+            └── scripts/
+                └── generate.sh
+```
 
 ### Global
+
+```
 ~/.agents/
 └── skills/
-└── anti-ai-slop-design/
-├── .env # your API keys
-├── SKILL.md
-└── scripts/
-└── generate.sh
+    └── anti-ai-slop-design/
+        ├── .env # your API keys
+        ├── SKILL.md
+        └── scripts/
+            └── generate.sh
+```
 
 You don't need to choose exclusively — the script checks project-level `.env` first, then falls back to the global one. See [Environment Configuration](#environment-configuration) below.
 
