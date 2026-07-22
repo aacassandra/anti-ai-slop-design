@@ -1,5 +1,9 @@
 # Anti AI Slop Design
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/aacassandra/anti-ai-slop-design/main/assets/assets.png" alt="Anti AI Slop Design banner">
+</p>
+
 A skill for generating or sourcing non-generic, high-quality images for design work — hero images, mockups, campaign art, posters, thumbnails, and UI imagery — while actively avoiding "AI slop" (generic gradients, fake interface text, stock-photo cliches, distorted details).
 
 Uses a two-source workflow:
