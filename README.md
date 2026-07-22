@@ -13,6 +13,16 @@ Uses a two-source workflow:
 
 ## Installation
 
+### Prerequisites
+
+Install the companion Unsplash skill globally (required for image search/fallback):
+
+```bash
+npx skills add --global https://github.com/cevatkerim/skills --skill unsplash
+```
+
+### Install anti-ai-slop-design
+
 This skill can be installed **per-project** or **globally**.
 
 ### Per-project
@@ -57,12 +67,30 @@ UNSPLASH_ACCESS_KEY=your-unsplash-access-key
 | Variable | Required | Description |
 |---|---|---|
 | `MY_IMAGE_API_KEY` | Yes, for custom API | API key for your custom image generation service. |
-| `MY_IMAGE_API_URL` | No | Full endpoint URL. Defaults to `https://xxxxx.my.id/v1/images/generations` if not set. |
+| `MY_IMAGE_API_URL` | No | Full endpoint URL. Defaults to `https://xxxxx.my.id/v1/images/generations` if not set. API harus OpenAI-compatible (`/v1/images/generations`). |
 | `MY_IMAGE_API_TIMEOUT` | No | Request timeout in seconds. Defaults to `60`. |
 | `UNSPLASH_ACCESS_KEY` | Yes, for fallback | Access key from [unsplash.com/developers](https://unsplash.com/developers). Required for the Unsplash fallback (search, random, track download). |
 | `SKILL_ENV_FILE` | No | Absolute path to a specific `.env` file, overrides all auto-detection below. |
 
 If you only plan to use the Unsplash fallback (no custom generation API yet), you can omit `MY_IMAGE_API_KEY` — the skill will simply skip straight to Unsplash.
+
+### Getting your `UNSPLASH_ACCESS_KEY`
+
+1. Go to [unsplash.com/developers](https://unsplash.com/developers) and click **"Register as a developer"**.
+2. Log in or create an Unsplash account if you don't have one.
+3. Once logged in, open [unsplash.com/oauth/applications](https://unsplash.com/oauth/applications).
+4. Click **"New Application"** — read and accept the terms.
+5. Name your application (e.g. `anti-ai-slop-design`).
+6. After creation, you'll see two keys:
+   - **Access Key** → this is your `UNSPLASH_ACCESS_KEY`.
+   - **Secret Key** → not needed for this skill.
+7. Copy the **Access Key** and add it to your `.env` file:
+
+   ```env
+   UNSPLASH_ACCESS_KEY=abc123def456...
+   ```
+
+> Free tier includes 1,000 requests/hour and access to all endpoints — no credit card required.
 
 ### Where to put `.env`
 
@@ -145,6 +173,19 @@ These are intentional — the script validates inputs before making any API call
 
 ---
 
-## License
+# LICENSE
 
-MIT License - See individual file headers for details.
+```
+MIT License
+
+Copyright (c) 2026 Alauddin Afif Cassandra
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+```
+
+See [more](https://github.com/aacassandra/anti-ai-slop-design/blob/main/LICENSE) about LICENSE
