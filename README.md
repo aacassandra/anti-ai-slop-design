@@ -1,5 +1,3 @@
-# Anti AI Slop Design
-
 <p align="center">
   <img src="https://raw.githubusercontent.com/aacassandra/anti-ai-slop-design/refs/heads/main/assets/banner.png" alt="Anti AI Slop Design banner">
 </p>
