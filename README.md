@@ -2,12 +2,9 @@
   <img src="https://raw.githubusercontent.com/aacassandra/anti-ai-slop-design/refs/heads/main/assets/banner.png" alt="Anti AI Slop Design banner">
 </p>
 
-A skill for generating or sourcing non-generic, high-quality images for design work — hero images, mockups, campaign art, posters, thumbnails, and UI imagery — while actively avoiding "AI slop" (generic gradients, fake interface text, stock-photo cliches, distorted details).
+Design and ship frontend UI that doesn't look AI-generated — with image generation as a complementary tool when pages need visuals to feel alive during development.
 
-Uses a two-source workflow:
-
-1. **Custom image generation API** — primary source for original, art-directed imagery.
-2. **Unsplash** — fallback for real photography, or when generation fails/is unavailable.
+Covers landing pages, ecommerce, dashboards, and marketing pages. Actively avoids "AI slop" (default Tailwind indigo, two-stop hero gradients, emoji icons, filler copy, fake metrics, rounded left-border cards).
 
 ---
 
@@ -116,68 +113,54 @@ Add `.env` to `.gitignore` in any project where you create one, so keys are neve
 
 ---
 
-## Usage
+## Core Rules (from SKILL.md)
 
-### Generate an image (custom API, primary source)
+### The Seven Cardinal Sins (P0 — must fix)
 
-```bash
-./scripts/generate.sh "PROMPT" [model] [n] [size] [quality] [format]
-```
+| # | Sin | Fix |
+|---|-----|-----|
+| 1 | Default Tailwind indigo accent (`#6366f1` etc.) | Use project `--accent` token |
+| 2 | Two-stop "trust" hero gradient (purple→blue) | Flat surface + intentional type |
+| 3 | Emoji as feature icons (`✨`, `🚀`, `🔥`) | Monoline SVG with `currentColor` |
+| 4 | Sans-serif display text when project has a serif | Use `var(--font-display)` |
+| 5 | Rounded card with colored left-border accent | Drop radius or left border |
+| 6 | Invented metrics ("10× faster") | Real source or labelled placeholder |
+| 7 | Filler copy ("lorem ipsum", "feature one") | Solve with composition, not invented words |
 
-| Param | Default | Notes |
-|---|---|---|
-| `PROMPT` | *(required)* | Art-direction prose — not a keyword pile. |
-| `model` | `chatgpt-web` | Model identifier for the API. |
-| `n` | `1` | Number of images, integer 1–10. |
-| `size` | `auto` | One of `auto`, `1024x1024`, `1024x1536`, `1536x1024`. |
-| `quality` | `auto` | One of `auto`, `low`, `medium`, `high`. |
-| `format` | `png` | One of `png`, `jpg`, `jpeg`, `webp`. |
-
-Example:
-
-```bash
-./scripts/generate.sh "Editorial photograph of a ceramic coffee cup on a walnut desk, morning window light, shallow depth of field, calm premium workspace mood" chatgpt-web 1 1024x1024 high jpg
-```
-
-Returns JSON with `source`, `http_code`, `prompt`, `model`, and `data` on success.
-
-### Search / random photos (Unsplash, fallback source)
-
-Handled via the companion `unsplash` skill — see its own docs for `search.sh`, `random.sh`, and `track.sh` usage. This skill calls into it automatically when generation fails or when real photography fits the brief better.
+Full details, P1/P2 rules, and the ~80/20 philosophy in [`SKILL.md`](./SKILL.md).
 
 ---
 
-## Decision Flow
+## Image Generation (Complementary)
 
-1. Understand what the image is for and where it will be used.
-2. Decide: generated imagery or real photography?
-3. Build a strong anti-slop prompt, or an Unsplash search query.
-4. Try the custom API first (unless the user explicitly wants stock photography).
-5. On failure (missing key, error, timeout, unusable output) → fall back to Unsplash.
-6. If Unsplash also fails or is unconfigured → report clearly, don't fabricate a result.
-7. Return the image with source, attribution (if Unsplash), and any caveats.
+When landing pages or ecommerce sections need visuals, generate intentional imagery instead of grey boxes or placeholder CDNs.
 
-Full prompt patterns, quality checklists, and anti-slop guidelines live in [`SKILL.md`](./SKILL.md).
+### Generate with custom API
+
+```bash
+./scripts/generate.sh "Wide editorial photo of a Nordic living room with minimalist furniture, sage green accents, wood floors, soft window light, calm atmosphere, no text" chatgpt-web 1 1024x1024 high jpg
+```
+
+Parameters: `PROMPT` (art-direction prose), `[model]` (default `chatgpt-web`), `[n]` (1–10), `[size]`, `[quality]`, `[format]`. See `SKILL.md` for full table.
+
+### Unsplash fallback
+
+When the API fails or real photography fits better, the companion `unsplash` skill handles search and attribution automatically.
 
 ---
 
 ## Troubleshooting
 
-**`{"error": "MY_IMAGE_API_KEY not set", ..., "env_checked": "none"}`**
-No `.env` was found in any of the three locations. Confirm the file exists in your project root or global skill folder, and that the filename is exactly `.env`.
-
-**`env_checked` shows a path, but the key is still missing**
-The `.env` file was found, but doesn't contain `MY_IMAGE_API_KEY` (or it's empty). Check the file contents and formatting — no extra quotes needed, e.g. `MY_IMAGE_API_KEY=sk-abc123`.
-
-**Both custom API and Unsplash fail**
-The skill will explicitly report both failures and their reasons rather than guessing or returning a placeholder. Check both `MY_IMAGE_API_KEY` and `UNSPLASH_ACCESS_KEY` are set correctly.
-
-**Script validation errors (`n must be...`, `format must be one of...`)**
-These are intentional — the script validates inputs before making any API call to avoid malformed or costly requests. Adjust the parameter to a valid value from the tables above.
+| Problem | Cause | Fix |
+|---------|-------|-----|
+| `MY_IMAGE_API_KEY not set` | `.env` not found | Check file exists in project root or `~/.agents/skills/anti-ai-slop-design/` |
+| API returns error/timeout | Key missing, wrong endpoint, or network | Verify `MY_IMAGE_API_KEY` and `MY_IMAGE_API_URL` in `.env` |
+| Unsplash fails | `UNSPLASH_ACCESS_KEY` missing | Generate one at [unsplash.com/developers](https://unsplash.com/developers) |
+| Script validation error | Wrong param value | Check param table in `SKILL.md` |
 
 ---
 
-# LICENSE
+## LICENSE
 
 ```
 MIT License
