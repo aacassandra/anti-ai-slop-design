@@ -121,7 +121,7 @@ Add `.env` to `.gitignore` in any project where you create one, so keys are neve
 |---|-----|-----|
 | 1 | Default Tailwind indigo accent (`#6366f1` etc.) | Use project `--accent` token |
 | 2 | Two-stop "trust" hero gradient (purple→blue) | Flat surface + intentional type |
-| 3 | Emoji as feature icons (`✨`, `🚀`, `🔥`) | Monoline SVG with `currentColor` |
+| 3 | Emoji as feature icons (`✨`, `🚀`, `🔥`) | Monoline SVG (Lucide, Heroicons, Radix, Tabler) |
 | 4 | Sans-serif display text when project has a serif | Use `var(--font-display)` |
 | 5 | Rounded card with colored left-border accent | Drop radius or left border |
 | 6 | Invented metrics ("10× faster") | Real source or labelled placeholder |
