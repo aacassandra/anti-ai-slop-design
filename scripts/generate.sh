@@ -63,7 +63,7 @@ API_KEY="${MY_IMAGE_API_KEY:-}"
 API_TIMEOUT="${MY_IMAGE_API_TIMEOUT:-60}"
 
 prompt="${1:-}"
-model="${2:-chatgpt-web}"
+model="${2:-${MY_IMAGE_MODEL:-chatgpt-web}}"
 n="${3:-1}"
 size="${4:-auto}"
 quality="${5:-auto}"
