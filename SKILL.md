@@ -26,7 +26,13 @@ If someone outside the project can identify which product the UI is for from a s
 
 1. **Default Tailwind indigo as accent** — `#6366f1`, `#4f46e5`, `#4338ca`, `#3730a3`, `#8b5cf6`, `#7c3aed`, `#a855f7`. Use the project's `--accent` token. Indigo is the textbook AI tell.
 2. **Two-stop "trust" gradient on the hero** — purple→blue, blue→cyan, indigo→pink. A flat surface + intentional type beats this every time.
-3. **Emoji as feature icons** — `✨`, `🚀`, `🎯`, `⚡`, `🔥`, `💡` inside `<h*>`, `<button>`, `<li>`, or `class*="icon"`. Use monoline SVG with `currentColor` (Lucide, Heroicons Outline, Radix Icons, or Tabler Icons — any is fine, just not emoji).
+3. **Emoji as feature icons** — `✨`, `🚀`, `🎯`, `⚡`, `🔥`, `💡` inside `<h*>`, `<button>`, `<li>`, or `class*="icon"`. Use monoline SVG with `currentColor` (Lucide, Heroicons Outline, Radix Icons, or Tabler Icons — any is fine, just not emoji). Install via:
+
+```bash
+npx skills add https://github.com/better-auth/better-icons --skill better-icons --global
+```
+
+Search & retrieve: `better-icons search <query>`, `better-icons get <prefix:name>`.
 4. **Sans-serif on display text when the project binds a serif** — h1/h2 must use `var(--font-display)`, not hardcoded Inter / Roboto / `system-ui`.
 5. **Rounded card with a colored left-border accent** — the canonical "AI dashboard tile" shape. Drop either the radius or the left border.
 6. **Invented metrics** — "10× faster", "99.9% uptime", "3× more productive". Pull from a real source or use a labelled placeholder.

@@ -12,9 +12,13 @@ Covers landing pages, ecommerce, dashboards, and marketing pages. Actively avoid
 
 ### Prerequisites
 
-Install the companion Unsplash skill globally (required for image search/fallback):
+Install required companion skills globally:
 
 ```bash
+# Icons — 200+ packs (Lucide, Heroicons, Tabler, etc.)
+npx skills add --global https://github.com/better-auth/better-icons --skill better-icons
+
+# Unsplash fallback for images
 npx skills add --global https://github.com/cevatkerim/skills --skill unsplash
 ```
 
